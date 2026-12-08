@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order Tracking and Delivery Status System">
+    <title>Order Tracking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="header">
+        <h1>Trackly<span>.</span></h1>
+        <nav aria-label="Main navigation">
+            <a href="#main">Dashboard</a>
+            <a href="#tracking">Track Order</a>
+            <a href="#orders">Orders</a>
+        </nav>
+        <button id="themeBtn" aria-label="Toggle color theme">☀</button>
+    </header>
+
+    <main id="main" class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="subtitle">DELIVERY CONTROL CENTER</p>
+                <h2>Your Deliveries, In Motion.</h2>
+                <p>Track your orders from confirmation to final delivery.</p>
+            </div>
+            <a href="#tracking" class="button">Track an Order +</a>
+        </section>
+
+        <section class="stats" aria-label="Order statistics">
+            <article class="stat-card">
+                <p>Total Orders</p>
+                <h2 id="totalOrders">06</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>In Transit</p>
+                <h2 id="transitOrders">02</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Delivered</p>
+                <h2 id="deliveredOrders">02</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Attention Needed</p>
+                <h2>01</h2>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="card" id="tracking">
+                <div class="section-heading">
+                    <div>
+                        <p class="subtitle">LIVE SHIPMENT</p>
+                        <h2>Track Your Package</h2>
+                    </div>
+                    <span class="badge" id="featuredStatus">In Transit</span>
+                </div>
+
+                <form id="trackingForm">
+                    <label for="trackingInput">Tracking Number</label>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="trackingInput"
+                            placeholder="Enter tracking ID"
+                            required
+                        >
+                        <button type="submit" class="button">Track →</button>
+                    </div>
+                    <small>Try TRK-2048, TRK-2051 or TRK-2055.</small>
+                    <p id="message" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="shipment">
+                    <div class="package-icon">📦</div>
+                    <div>
+                        <h3 id="productName">Wireless Headphones</h3>
+                        <p id="orderId">Order #ORD-2048</p>
+                    </div>
+                    <div class="eta">
+                        <small>EXPECTED DELIVERY</small>
+                        <strong id="deliveryDate">10 Dec, 2026</strong>
+                    </div>
+                </div>
+
+                <h3 class="progress-title">Delivery Progress</h3>
+
+                <ol class="progress" id="progress">
+                    <li class="completed">Confirmed</li>
+                    <li class="completed">Packed</li>
+                    <li class="active">Shipped</li>
+                    <li>Out for Delivery</li>
+                    <li>Delivered</li>
+                </ol>
+
+                <div class="latest">
+                    <strong>Latest Update</strong>
+                    <p id="latestUpdate">
+                        Your package has left the sorting facility.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <p class="subtitle">PERFORMANCE</p>
+                <h2>Delivery Activity</h2>
+
+                <div class="chart-value">84.6%</div>
+                <p>On-time delivery rate</p>
+
+                <div class="chart" role="img"
+                     aria-label="Weekly delivery activity bar chart">
+                    <div class="bar" style="height:45%" title="Monday"></div>
+                    <div class="bar" style="height:70%" title="Tuesday"></div>
+                    <div class="bar" style="height:55%" title="Wednesday"></div>
+                    <div class="bar" style="height:85%" title="Thursday"></div>
+                    <div class="bar" style="height:65%" title="Friday"></div>
+                    <div class="bar" style="height:95%" title="Saturday"></div>
+                    <div class="bar" style="height:75%" title="Sunday"></div>
+                </div>
+
+                <div class="chart-labels">
+                    <span>Mon</span><span>Tue</span><span>Wed</span>
+                    <span>Thu</span><span>Fri</span><span>Sat</span>
+                    <span>Sun</span>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="card orders-section" id="orders">
+            <div class="section-heading">
+                <div>
+                    <p class="subtitle">YOUR SHIPMENTS</p>
+                    <h2>Recent Orders</h2>
+                </div>
+
+                <div class="filters">
+                    <input type="search" id="searchInput"
+                           placeholder="Search orders..."
+                           aria-label="Search orders">
+
+                    <select id="statusFilter"
+                            aria-label="Filter by delivery status">
+                        <option value="all">All Status</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Packed">Packed</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="In Transit">In Transit</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order Details</th>
+                            <th>Date</th>
+                            <th>Destination</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable"></tbody>
+                </table>
+            </div>
+            <p id="emptyMessage" hidden>No matching orders found.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Trackly. Order Tracking and Delivery Status System.</p>
+    </footer>
+
+</body>
+</html>
